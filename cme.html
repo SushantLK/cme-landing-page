@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online CME Webinar | Aarya Pharmalab Pvt. Ltd.</title>
+  <style>
+    :root {
+      --navy: #0a2540;
+      --navy-soft: #1e3a5f;
+      --teal: #00a884;
+      --teal-dark: #007f65;
+      --cyan: #0ea5e9;
+      --blue-light: #e0f2fe;
+      --text-main: #0a2540;
+      --text-muted: #475569;
+      --glass-bg: rgba(255, 255, 255, 0.88);
+      --glass-border: rgba(14, 165, 233, 0.25);
+      --shadow-soft: 0 20px 50px rgba(10, 37, 64, 0.08), 0 4px 16px rgba(0, 168, 132, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 10% 12%, rgba(0, 168, 132, 0.11), transparent 36%),
+        radial-gradient(circle at 90% 14%, rgba(14, 165, 233, 0.12), transparent 38%),
+        radial-gradient(circle at 50% 92%, rgba(0, 168, 132, 0.07), transparent 44%),
+        linear-gradient(155deg, #ffffff 0%, #f4fbfd 50%, #f8fbff 100%);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Animated Bright Scientific Network Canvas */
+    #sciCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.85;
+    }
+
+    /* Precision Clinical Lab Grid */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(10, 37, 64, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(10, 37, 64, 0.04) 1px, transparent 1px);
+      background-size: 46px 46px;
+      pointer-events: none;
+      z-index: 0;
+      mask-image: radial-gradient(circle at 50% 45%, black 35%, transparent 90%);
+      -webkit-mask-image: radial-gradient(circle at 50% 45%, black 35%, transparent 90%);
+    }
+
+    /* Rotating Molecular Graphics */
+    .molecule-bg {
+      position: fixed;
+      top: 50px;
+      right: -70px;
+      width: 540px;
+      height: 540px;
+      opacity: 0.22;
+      pointer-events: none;
+      z-index: 0;
+      animation: slowRotate 70s linear infinite;
+    }
+
+    .molecule-bg-left {
+      position: fixed;
+      bottom: 30px;
+      left: -90px;
+      width: 440px;
+      height: 440px;
+      opacity: 0.18;
+      pointer-events: none;
+      z-index: 0;
+      animation: slowRotateReverse 85s linear infinite;
+    }
+
+    @keyframes slowRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes slowRotateReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    /* Header */
+    header {
+      position: relative;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(10, 37, 64, 0.08);
+      padding: 14px 3.5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 8px 28px rgba(10, 37, 64, 0.05);
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brands {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 1px;
+      color: var(--navy);
+      flex-wrap: wrap;
+    }
+
+    .brand-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid rgba(10, 37, 64, 0.1);
+      box-shadow: 0 2px 10px rgba(10, 37, 64, 0.04);
+      transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .brand-pill:hover {
+      transform: translateY(-2px);
+      border-color: var(--teal);
+      color: var(--teal-dark);
+      box-shadow: 0 6px 16px rgba(0, 168, 132, 0.14);
+    }
+
+    .brands span.divider {
+      color: #cbd5e1;
+      font-weight: 300;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .logo img {
+      height: 76px;
+      max-width: 280px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 10px rgba(10, 37, 64, 0.08));
+      transition: transform 0.3s ease;
+    }
+
+    .logo img:hover {
+      transform: scale(1.04);
+    }
+
+    /* Main Content Layout */
+    .hero {
+      position: relative;
+      z-index: 5;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 3% 16px;
+      gap: 30px;
+      max-width: 1620px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Horizontal Top Title */
+    .hero-text {
+      width: 100%;
+      text-align: center;
+      animation: fadeSlideUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--teal-dark);
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 168, 132, 0.35);
+      box-shadow: 0 8px 22px rgba(0, 168, 132, 0.12);
+      margin-bottom: 18px;
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 0 0 rgba(0, 168, 132, 0.7);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(0, 168, 132, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(0, 168, 132, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 168, 132, 0); }
+    }
+
+    .hero-text h1 {
+      font-size: clamp(32px, 3.6vw, 56px);
+      line-height: 1.12;
+      font-weight: 900;
+      letter-spacing: -1px;
+      background: linear-gradient(95deg, #0a2540 0%, #0284c7 52%, #00a884 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 4px 16px rgba(14, 165, 233, 0.14));
+      max-width: 1480px;
+      margin: 0 auto;
+    }
+
+    /* Single Row Horizontal 3D Product Showcase */
+    .packshots-stage {
+      width: 100%;
+      perspective: 1400px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      align-items: stretch;
+      justify-items: center;
+      gap: 20px;
+      padding: 12px 0 6px;
+    }
+
+    .product-card {
+      position: relative;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 14px 18px;
+      border-radius: 22px;
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 249, 255, 0.86) 100%);
+      border: 1px solid rgba(14, 165, 233, 0.22);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow:
+        0 18px 40px rgba(10, 37, 64, 0.09),
+        0 4px 12px rgba(0, 168, 132, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+      transform-style: preserve-3d;
+      transition: transform 0.22s ease-out, border-color 0.35s ease, box-shadow 0.35s ease;
+      cursor: pointer;
+      overflow: hidden;
+      will-change: transform;
+      animation: floatY 5.5s ease-in-out infinite;
+    }
+
+    .product-card:nth-child(1) { animation-delay: 0s; }
+    .product-card:nth-child(2) { animation-delay: -1.1s; }
+    .product-card:nth-child(3) { animation-delay: -2.2s; }
+    .product-card:nth-child(4) { animation-delay: -3.3s; }
+    .product-card:nth-child(5) { animation-delay: -4.4s; }
+
+    @keyframes floatY {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -10px; }
+    }
+
+    /* Dynamic Cursor Gloss Sheen */
+    .product-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 30%), rgba(14, 165, 233, 0.14), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .product-card:hover {
+      border-color: rgba(0, 168, 132, 0.65);
+      box-shadow:
+        0 28px 56px rgba(10, 37, 64, 0.15),
+        0 0 28px rgba(0, 168, 132, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+      z-index: 10;
+    }
+
+    .product-card:hover::before {
+      opacity: 1;
+    }
+
+    .packshot-wrap {
+      position: relative;
+      width: 100%;
+      height: 190px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translateZ(42px);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .product-card:hover .packshot-wrap {
+      transform: translateZ(68px) scale(1.07);
+    }
+
+    .packshot-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 22px rgba(10, 37, 64, 0.2));
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Subtle Pedestal Shadow under each box */
+    .pedestal-glow {
+      width: 72%;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(0, 168, 132, 0.32) 0%, transparent 72%);
+      margin: 4px 0 14px;
+      transform: translateZ(18px);
+      transition: transform 0.35s ease, opacity 0.35s ease;
+      opacity: 0.75;
+    }
+
+    .product-card:hover .pedestal-glow {
+      transform: translateZ(24px) scaleX(1.18);
+      opacity: 1;
+    }
+
+    .product-name {
+      font-size: clamp(19px, 1.55vw, 26px);
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-align: center;
+      color: var(--navy);
+      transform: translateZ(30px);
+      white-space: nowrap;
+      transition: color 0.25s ease;
+    }
+
+    .product-card:hover .product-name {
+      color: var(--teal-dark);
+    }
+
+    /* Registration Form Bar */
+    .registration-wrapper {
+      position: relative;
+      z-index: 10;
+      padding: 18px 3% 38px;
+      max-width: 1620px;
+      width: 100%;
+      margin: 0 auto;
+      animation: fadeSlideUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .registration-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      padding: 24px 28px;
+      box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 1);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .registration-card:hover {
+      border-color: rgba(0, 168, 132, 0.45);
+      box-shadow: 0 24px 58px rgba(10, 37, 64, 0.11), inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    .reg-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr auto;
+      gap: 16px;
+      align-items: end;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.25px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .field label .req {
+      color: var(--teal);
+    }
+
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrap input {
+      width: 100%;
+      padding-right: 48px;
+    }
+
+    .toggle-pw {
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 6px;
+      border-radius: 6px;
+    }
+
+    .toggle-pw:hover {
+      color: var(--teal-dark);
+    }
+
+    .field input {
+      padding: 13px 15px;
+      border: 1.5px solid rgba(148, 163, 184, 0.45);
+      border-radius: 12px;
+      font-size: 14.5px;
+      color: var(--navy);
+      background: #ffffff;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+    }
+
+    .field input::placeholder {
+      color: #94a3b8;
+    }
+
+    .field input:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 4px rgba(0, 168, 132, 0.14);
+      transform: translateY(-1px);
+    }
+
+    .field input.input-error {
+      border-color: #e11d48;
+      box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.15);
+      animation: shake 0.35s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .btn-submit {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #00a884 0%, #0284c7 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 28px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.25px;
+      cursor: pointer;
+      white-space: nowrap;
+      height: 49px;
+      box-shadow: 0 12px 26px rgba(0, 168, 132, 0.28);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .btn-submit::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.55s ease;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(0, 168, 132, 0.38);
+    }
+
+    .btn-submit:hover::before {
+      left: 140%;
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.65;
+      transform: none;
+      cursor: not-allowed;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--teal-dark);
+      min-height: 19px;
+    }
+
+    .status-msg.error {
+      color: #e11d48;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 1180px) {
+      .packshots-stage {
+        gap: 14px;
+      }
+      .packshot-wrap {
+        height: 150px;
+      }
+      .reg-form {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .btn-submit {
+        grid-column: span 2;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 820px) {
+      header {
+        justify-content: center;
+      }
+      .logo img {
+        height: 62px;
+      }
+      .packshots-stage {
+        display: flex;
+        overflow-x: auto;
+        padding-bottom: 16px;
+        scroll-snap-type: x mandatory;
+      }
+      .product-card {
+        flex: 0 0 220px;
+        scroll-snap-align: center;
+      }
+      .reg-form {
+        grid-template-columns: 1fr;
+      }
+      .btn-submit {
+        grid-column: span 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="sciCanvas" aria-hidden="true"></canvas>
+
+  <svg class="molecule-bg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <polygon points="200,50 280,96 280,188 200,234 120,188 120,96" stroke="#00a884" stroke-width="1.8"/>
+    <polygon points="200,234 280,280 280,350 200,385 120,350 120,280" stroke="#0ea5e9" stroke-width="1.8"/>
+    <line x1="280" y1="96" x2="355" y2="55" stroke="#0a2540" stroke-width="1.2"/>
+    <line x1="120" y1="188" x2="45" y2="230" stroke="#0a2540" stroke-width="1.2"/>
+    <circle cx="200" cy="50" r="6" fill="#00a884"/>
+    <circle cx="280" cy="96" r="5" fill="#0ea5e9"/>
+    <circle cx="280" cy="188" r="6" fill="#00a884"/>
+    <circle cx="200" cy="234" r="7" fill="#0a2540"/>
+    <circle cx="120" cy="188" r="5" fill="#0ea5e9"/>
+    <circle cx="120" cy="96" r="6" fill="#00a884"/>
+    <circle cx="355" cy="55" r="5" fill="#0ea5e9"/>
+    <circle cx="45" cy="230" r="5" fill="#00a884"/>
+  </svg>
+
+  <svg class="molecule-bg-left" viewBox="0 0 360 360" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <circle cx="180" cy="180" r="130" stroke="#00a884" stroke-width="1.4" stroke-dasharray="8 8"/>
+    <circle cx="180" cy="180" r="88" stroke="#0ea5e9" stroke-width="1.4"/>
+    <polygon points="180,92 256,136 256,224 180,268 104,224 104,136" stroke="#0a2540" stroke-width="1.3"/>
+    <circle cx="180" cy="92" r="5" fill="#00a884"/>
+    <circle cx="256" cy="224" r="5" fill="#0ea5e9"/>
+    <circle cx="104" cy="224" r="5" fill="#00a884"/>
+  </svg>
+
+  <header>
+    <div class="brands">
+      <span class="brand-pill">METOFORM</span>
+      <span class="divider">|</span>
+      <span class="brand-pill">EMGLIP</span>
+      <span class="divider">|</span>
+      <span class="brand-pill">SITADIL</span>
+      <span class="divider">|</span>
+      <span class="brand-pill">AARLOD</span>
+    </div>
+    <div class="logo">
+      <img data-candidates="logo.png.png,logo.png" alt="Aarya Pharmalab Pvt. Ltd." />
+    </div>
+  </header>
+
+  <main class="hero">
+    <div class="hero-text">
+      <div class="badge">
+        <span class="pulse-dot"></span>
+        Welcome to the webinar
+      </div>
+      <h1>Can a tailor determine the level of Hba1c in your body?</h1>
+    </div>
+
+    <div class="packshots-stage">
+      <div class="product-card" data-tilt>
+        <div class="packshot-wrap">
+          <img data-candidates="aarlod 10.png.png,aarlod 10.png" alt="AARLOD 10" />
+        </div>
+        <div class="pedestal-glow"></div>
+        <div class="product-name">AARLOD 10</div>
+      </div>
+
+      <div class="product-card" data-tilt>
+        <div class="packshot-wrap">
+          <img data-candidates="sitadil 50.png.png,sitadil 50.png" alt="SITADIL 50" />
+        </div>
+        <div class="pedestal-glow"></div>
+        <div class="product-name">SITADIL 50</div>
+      </div>
+
+      <div class="product-card" data-tilt>
+        <div class="packshot-wrap">
+          <img data-candidates="aarlod ath.png.png,aarlod ath.png" alt="AARLOD ATH" />
+        </div>
+        <div class="pedestal-glow"></div>
+        <div class="product-name">AARLOD ATH</div>
+      </div>
+
+      <div class="product-card" data-tilt>
+        <div class="packshot-wrap">
+          <img data-candidates="metoform.png.png,metoform.png" alt="METOFORM" />
+        </div>
+        <div class="pedestal-glow"></div>
+        <div class="product-name">METOFORM</div>
+      </div>
+
+      <div class="product-card" data-tilt>
+        <div class="packshot-wrap">
+          <img data-candidates="emglip.png.png,emglip.png" alt="EMGLIP" />
+        </div>
+        <div class="pedestal-glow"></div>
+        <div class="product-name">EMGLIP</div>
+      </div>
+    </div>
+  </main>
+
+  <section class="registration-wrapper">
+    <div class="registration-card">
+      <form id="cmeForm" class="reg-form" novalidate>
+        <div class="field">
+          <label for="drName">Dr Name <span class="req">*</span></label>
+          <input type="text" id="drName" name="drName" placeholder="Enter your name" required />
+        </div>
+
+        <div class="field">
+          <label for="mobile">Mobile Number <span class="req">*</span></label>
+          <input type="tel" id="mobile" name="mobile" placeholder="Enter mobile number" required />
+        </div>
+
+        <div class="field">
+          <label for="email">Email ID <span class="req">*</span></label>
+          <input type="email" id="email" name="email" placeholder="Enter email ID" required />
+        </div>
+
+        <div class="field">
+          <label for="meetingPassword">Password <span class="req">*</span></label>
+          <div class="password-wrap">
+            <input type="password" id="meetingPassword" name="meetingPassword" placeholder="Enter product password" required autocomplete="off" />
+            <button type="button" class="toggle-pw" id="togglePw" aria-label="Show password">Show</button>
+          </div>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn-submit">Join the Meeting</button>
+      </form>
+      <div id="statusMsg" class="status-msg"></div>
+    </div>
+  </section>
+
+  <script>
+    // Animated bright scientific molecular network background
+    const canvas = document.getElementById("sciCanvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    const PARTICLE_COUNT = 54;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function initParticles() {
+      particles = [];
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: (Math.random() - 0.5) * 0.42,
+          vy: (Math.random() - 0.5) * 0.42,
+          r: Math.random() * 2.4 + 1.2,
+          color: Math.random() > 0.45 ? "rgba(0, 168, 132, 0.45)" : "rgba(14, 165, 233, 0.45)"
+        });
+      }
+    }
+
+    function drawNetwork() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const dx = p.x - p2.x;
+          const dy = p.y - p2.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 145) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.strokeStyle = `rgba(14, 165, 233, ${0.22 * (1 - dist / 145)})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(drawNetwork);
+    }
+
+    window.addEventListener("resize", () => {
+      resizeCanvas();
+      initParticles();
+    });
+    resizeCanvas();
+    initParticles();
+    drawNetwork();
+
+    // Resolve local image filenames across double-extension (.png.png) and single (.png) variants
+    document.querySelectorAll("img[data-candidates]").forEach((img) => {
+      const candidates = img.dataset.candidates.split(",").map((s) => s.trim());
+      let idx = 0;
+      const tryNext = () => {
+        if (idx >= candidates.length) return;
+        img.src = candidates[idx++];
+      };
+      img.addEventListener("error", tryNext);
+      tryNext();
+    });
+
+    // Enhanced 3D tilt + dynamic cursor sheen
+    document.querySelectorAll("[data-tilt]").forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -14;
+        const rotateY = ((x - centerX) / centerX) * 14;
+
+        card.style.setProperty("--mx", `${(x / rect.width) * 100}%`);
+        card.style.setProperty("--my", `${(y / rect.height) * 100}%`);
+        card.style.transform = `perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.06, 1.06, 1.06)`;
+      });
+
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "perspective(1200px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)";
+      });
+    });
+
+    // Show/hide password toggle
+    const pwInput = document.getElementById("meetingPassword");
+    const togglePwBtn = document.getElementById("togglePw");
+    togglePwBtn.addEventListener("click", () => {
+      const isHidden = pwInput.type === "password";
+      pwInput.type = isHidden ? "text" : "password";
+      togglePwBtn.textContent = isHidden ? "Hide" : "Show";
+    });
+
+    // Password Validation & Google Sheets / Meet Integration
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxy3IRb0QCR4GunQwt4E2GDBmXMT3hX000qJQ4lgm5kMuDYo6pD-hW4cbdHmuHyoVEfGA/exec";
+    const MEET_LINK = "https://meet.google.com/wcj-zvjc-xsf";
+
+    // Accepted product passwords (case-insensitive)
+    const VALID_PASSWORDS = [
+      "aarlod 10",
+      "aarlod",
+      "sitadil 50",
+      "sitadil",
+      "aarlod ath",
+      "metoform",
+      "emglip"
+    ];
+
+    const form = document.getElementById("cmeForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusMsg = document.getElementById("statusMsg");
+
+    pwInput.addEventListener("input", () => {
+      pwInput.classList.remove("input-error");
+      if (statusMsg.classList.contains("error")) {
+        statusMsg.textContent = "";
+        statusMsg.classList.remove("error");
+      }
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const drName = document.getElementById("drName").value.trim();
+      const mobile = document.getElementById("mobile").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const enteredPassword = pwInput.value.trim().toLowerCase().replace(/\s+/g, " ");
+
+      if (!drName || !mobile || !email) {
+        statusMsg.textContent = "Please fill in your name, mobile number, and email ID.";
+        statusMsg.classList.add("error");
+        return;
+      }
+
+      if (!enteredPassword) {
+        pwInput.classList.add("input-error");
+        pwInput.focus();
+        statusMsg.textContent = "Password is required to join the meeting.";
+        statusMsg.classList.add("error");
+        return;
+      }
+
+      if (!VALID_PASSWORDS.includes(enteredPassword)) {
+        pwInput.classList.add("input-error");
+        pwInput.focus();
+        statusMsg.textContent = "Incorrect password. Please enter a valid product name to join.";
+        statusMsg.classList.add("error");
+        return;
+      }
+
+      statusMsg.classList.remove("error");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Joining...";
+      statusMsg.textContent = "Verified! Saving your details and redirecting to Google Meet...";
+
+      const payload = {
+        drName,
+        mobile,
+        email,
+        passwordUsed: pwInput.value.trim()
+      };
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+      } catch (err) {
+        console.error("Submission error:", err);
+      } finally {
+        window.location.href = MEET_LINK;
+      }
+    });
+  </script>
+
+</body>
+</html>
